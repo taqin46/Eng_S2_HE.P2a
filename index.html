@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP 1.4 - P2: Hortatory Exposition & Suggestion Lexicon | Google Sites LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FAF8F5;
+    --rose-gold: #B76E79;
+    --rose-light: #F3E5E7;
+    --maroon: #5C1A24;
+    --maroon-dark: #3E0F16;
+    --charcoal: #2D2627;
+  }
+  body {
+    background-color: var(--ivory);
+    color: var(--charcoal);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .font-serif-title {
+    font-family: 'Playfair Display', serif;
+  }
+  .bg-maroon { background-color: var(--maroon); }
+  .bg-maroon-dark { background-color: var(--maroon-dark); }
+  .text-maroon { color: var(--maroon); }
+  .border-maroon { border-color: var(--maroon); }
+  .bg-rosegold { background-color: var(--rose-gold); }
+  .text-rosegold { color: var(--rose-gold); }
+  .bg-roselight { background-color: var(--rose-light); }
+  .border-rosegold { border-color: var(--rose-gold); }
+
+  .tab-btn.active {
+    background-color: var(--maroon);
+    color: #FFFFFF;
+    border-color: var(--maroon);
+    box-shadow: 0 4px 12px rgba(92, 26, 36, 0.25);
+  }
+  .pulse-mic {
+    animation: pulseRing 1.4s infinite;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0.7); }
+    70% { box-shadow: 0 0 0 14px rgba(183, 110, 121, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0); }
+  }
+  .highlight-thesis { background-color: #FEF3C7; border-bottom: 2px solid #D97706; padding: 2px 4px; border-radius: 4px; }
+  .highlight-arg { background-color: #DBEAFE; border-bottom: 2px solid #2563EB; padding: 2px 4px; border-radius: 4px; }
+  .highlight-rec { background-color: #FCE7F3; border-bottom: 2px solid #DB2777; padding: 2px 4px; border-radius: 4px; }
+  .highlight-lex { background-color: #D1FAE5; border-bottom: 2px solid #059669; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- ========================================================= -->
+<!-- STRICT LOGIN LOCK OVERLAY (TERKUNCI SAMPAI NAMA & KELAS)  -->
+<!-- ========================================================= -->
+<div id="lockScreen" class="fixed inset-0 bg-[#2D2627]/95 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border-2 border-rosegold my-auto">
+    <div class="flex items-center justify-between mb-4">
+      <span class="px-3 py-1 bg-roselight text-maroon text-xs font-extrabold rounded-full tracking-wide">🔒 AKSES TERKUNCI</span>
+      <span class="text-xs font-semibold text-gray-500">TP 1.4 • Pertemuan 2</span>
+    </div>
+    <h2 class="font-serif-title text-2xl md:text-3xl text-maroon mb-1.5">Login Sesi Pembelajaran</h2>
+    <p class="text-xs md:text-sm text-gray-600 mb-5 leading-relaxed">
+      Halaman LMS ini dikunci. Silakan pilih <strong>Kelas</strong> dan ketik <strong>Nama Lengkap</strong> Anda untuk membuka materi, latihan interaktif, dan generator laporan PDF.
+    </p>
+    
+    <form onsubmit="unlockLMS(event)" class="space-y-4">
+      <div>
+        <label class="block text-xs font-extrabold uppercase text-maroon mb-1.5">1. Pilih Kelas *</label>
+        <select id="loginKelas" required class="w-full border-2 border-gray-200 rounded-xl px-3.5 py-3 text-sm font-semibold focus:outline-none focus:border-maroon bg-[#FAF8F5]">
+          <option value="" disabled selected>-- Pilih Kelas Anda --</option>
+          <option value="XI-1 Newton">XI-1 Newton</option>
+          <option value="XI-2 Einstein">XI-2 Einstein</option>
+          <option value="XI-3 Lincoln">XI-3 Lincoln</option>
+          <option value="XI-4 Maslow">XI-4 Maslow</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-extrabold uppercase text-maroon mb-1.5">2. Nama Lengkap Siswa *</label>
+        <input type="text" id="loginNama" required minlength="3" placeholder="Ketik nama lengkap sesuai daftar hadir..." class="w-full border-2 border-gray-200 rounded-xl px-3.5 py-3 text-sm font-semibold focus:outline-none focus:border-maroon bg-[#FAF8F5]">
+      </div>
+      <div id="loginError" class="hidden text-xs font-bold text-red-600 bg-red-50 p-2.5 rounded-lg border border-red-200"></div>
+      <button type="submit" class="w-full bg-maroon hover:bg-maroon-dark text-white font-extrabold py-3.5 rounded-xl shadow-lg transition transform active:scale-[0.99]">
+        Buka Kunci &amp; Mulai Belajar →
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MAIN APP WRAPPER (TERSEMBUNYI SAAT TERKUNCI)              -->
+<!-- ========================================================= -->
+<div id="appWrapper" class="hidden flex-col min-h-screen">
+
+  <!-- Top Header -->
+  <header class="bg-maroon text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rosegold flex items-center justify-center font-extrabold text-base shadow">
+          HE
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-rose-200 font-semibold">Fase F • Kelas XI • Semester Genap • CEFR B1+</div>
+          <h1 class="text-base md:text-lg font-bold leading-tight">TP 1.4 (P2): Hortatory Exposition &amp; Suggestion Lexicon</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 bg-maroon-dark px-3.5 py-2 rounded-xl border border-rose-800/60">
+        <div>
+          <div class="text-[10px] text-rose-200 uppercase font-bold">Peserta Aktif</div>
+          <div id="activeStudentLabel" class="text-xs font-extrabold text-white">-</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
+
+    <!-- Live Achievement Bar Across 3 Parts -->
+    <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-200 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-maroon">Progres Pencapaian 3 Bagian Tugas</span>
+        <span id="overallPercentBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-roselight text-maroon">Total Ketercapaian: 0%</span>
+      </div>
+      <div class="grid md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-[#FAF8F5] border border-rose-100">
+          <div class="flex justify-between font-bold mb-1">
+            <span>Bagian I: Bedah Struktur HE</span>
+            <span id="pct-p1" class="text-maroon">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+            <div id="bar-p1" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FAF8F5] border border-rose-100">
+          <div class="flex justify-between font-bold mb-1">
+            <span>Bagian II: Shadowing Saran</span>
+            <span id="pct-p2" class="text-maroon">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+            <div id="bar-p2" class="bg-blue-600 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FAF8F5] border border-rose-100">
+          <div class="flex justify-between font-bold mb-1">
+            <span>Bagian III: 5 Soal &amp; Mindmap</span>
+            <span id="pct-p3" class="text-maroon">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+            <div id="bar-p3" class="bg-emerald-600 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-rose-100" id="navTabs">
+        <button onclick="switchTab('bagian1')" id="tab-bagian1" class="tab-btn active px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold border border-rose-200 transition">
+          I. Bedah Struktur HE &amp; Lexicogrammar
+        </button>
+        <button onclick="switchTab('bagian2')" id="tab-bagian2" class="tab-btn bg-white text-maroon px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold border border-rose-200 transition">
+          II. Shadowing Sentences (Saran)
+        </button>
+        <button onclick="switchTab('bagian3')" id="tab-bagian3" class="tab-btn bg-white text-maroon px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold border border-rose-200 transition">
+          III. Tagihan Tugas (5 Soal, Mindmap &amp; Unduh PDF)
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN I: BEDAH STRUKTUR HORTATORY EXPOSITION             -->
+    <!-- ========================================================= -->
+    <section id="panel-bagian1" class="space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-rose-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-roselight text-maroon text-xs font-bold rounded-full">Bagian I • Building Knowledge of the Field (BKoF)</span>
+          <span class="text-xs font-semibold text-gray-500">Klik seluruh fitur bedah teks untuk mencatat 100% progres Bagian I</span>
+        </div>
+        <h2 class="font-serif-title text-2xl md:text-3xl text-maroon mb-2">Anatomi Teks Hortatory Exposition</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          <strong>Hortatory Exposition</strong> adalah jenis teks argumentatif yang bertujuan meyakinkan pembaca atau pendengar bahwa sesuatu <em>seharusnya</em> atau <em>tidak seharusnya</em> dilakukan. Berbeda dengan <em>Analytical Exposition</em> yang diakhiri penegasan ulang (<em>Reiteration</em>), Hortatory Exposition ditutup dengan <strong>Recommendation</strong> (ajakan/saran tindakan nyata).
+        </p>
+
+        <!-- 3 Generic Structure Cards -->
+        <div class="grid md:grid-cols-3 gap-4 mt-6">
+          <div class="rounded-xl p-4 bg-amber-50/70 border border-amber-300">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-amber-900 text-base">1. THESIS</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 bg-amber-200 text-amber-900 rounded">Paragraf Pembuka</span>
+            </div>
+            <p class="text-xs text-amber-950 leading-relaxed">
+              Memperkenalkan isu aktual/fenomena yang menjadi perhatian serta menyatakan <strong>posisi/sudut pandang penulis</strong> secara jelas.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-blue-50/70 border border-blue-300">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-blue-900 text-base">2. ARGUMENTS</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 bg-blue-200 text-blue-900 rounded">Paragraf Isi</span>
+            </div>
+            <p class="text-xs text-blue-950 leading-relaxed">
+              Menyajikan serangkaian alasan logis, fakta, atau dampak sebab-akibat (<em>Relational SOLO</em>) untuk memperkuat posisi pada Thesis.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-pink-50/70 border border-pink-300">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-pink-900 text-base">3. RECOMMENDATION</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 bg-pink-200 text-pink-900 rounded">Paragraf Penutup</span>
+            </div>
+            <p class="text-xs text-pink-950 leading-relaxed">
+              Memberikan <strong>saran, imbauan, atau solusi konkret</strong> mengenai tindakan yang wajib/perlu dilakukan oleh pembaca atau pihak terkait.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Model Text Dissection -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-rose-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-maroon">Bedah Teks Model Interaktif</h3>
+            <p class="text-xs text-gray-500">Klik setiap tombol penyorot di bawah untuk membedah struktur dan unsur kebahasaan saran.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exploreStructure('all')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-maroon text-white hover:opacity-90">Semua Bagian</button>
+            <button onclick="exploreStructure('thesis')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">1. Thesis</button>
+            <button onclick="exploreStructure('arg')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 border border-blue-300">2. Arguments</button>
+            <button onclick="exploreStructure('rec')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-pink-100 text-pink-900 border border-pink-300">3. Recommendation</button>
+            <button onclick="exploreStructure('lex')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">Lexicogrammar Saran</button>
+          </div>
+        </div>
+
+        <div id="modelTextBox" class="p-5 rounded-xl bg-[#FAF8F5] border border-rose-200/80 space-y-4 text-sm leading-relaxed">
+          <div class="text-center font-serif-title text-xl text-maroon font-bold">
+            Reducing Single-Use Plastic Bottles in Boarding Schools
+          </div>
+
+          <p>
+            <span class="seg-thesis highlight-thesis">
+              In recent years, plastic waste has become a pressing environmental concern across educational institutions, including boarding schools. While bottled water offers convenience, relying heavily on single-use plastic bottles creates massive daily waste that harms our school ecosystem. Therefore, immediate action is needed to curb plastic bottle consumption among students.
+            </span>
+          </p>
+
+          <p>
+            <span class="seg-arg highlight-arg">
+              Firstly, single-use plastic bottles take hundreds of years to decompose, clogging drainage systems and polluting the surrounding soil. When hundreds of students purchase bottled drinks every day, tons of non-biodegradable waste accumulate within a single semester. Furthermore, disposable plastic bottles often release harmful microplastics when exposed to heat, posing serious long-term health risks to teenagers.
+            </span>
+          </p>
+
+          <p>
+            <span class="seg-arg highlight-arg">
+              Secondly, switching to reusable tumblers significantly reduces students' daily expenses. Buying two bottled drinks per day costs a student substantial pocket money over a month, whereas refilling a personal tumbler at school water stations is completely free and hygienic.
+            </span>
+          </p>
+
+          <p>
+            <span class="seg-rec highlight-rec">
+              Based on the arguments above, <span class="seg-lex highlight-lex">it is imperative that</span> the school management provide clean water refill stations in every dormitory and classroom block. Moreover, students <span class="seg-lex highlight-lex">should</span> bring their own reusable tumblers every day, and the student council <span class="seg-lex highlight-lex">ought to</span> launch a weekly zero-plastic campaign. Ultimately, everyone in the school community <span class="seg-lex highlight-lex">must</span> take responsibility for keeping our campus clean and sustainable.
+            </span>
+          </p>
+        </div>
+
+        <!-- Lexicogrammar Matrix -->
+        <div class="mt-6">
+          <h4 class="text-sm font-bold text-maroon uppercase tracking-wide mb-3">Lexicogrammar: Ungkapan Saran &amp; Rekomendasi (Modals &amp; Subjunctive)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-maroon text-white">
+                  <th class="p-3 rounded-tl-lg">Unsur Kebahasaan</th>
+                  <th class="p-3">Tingkat Kekuatan</th>
+                  <th class="p-3">Pola Kalimat</th>
+                  <th class="p-3 rounded-tr-lg">Contoh Kontekstual</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rose-100 bg-white">
+                <tr>
+                  <td class="p-3 font-bold text-maroon">should + V1</td>
+                  <td class="p-3"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-semibold">Saran / Anjuran Baik</span></td>
+                  <td class="p-3 font-mono text-[11px]">Subject + should + Base Verb</td>
+                  <td class="p-3 italic">"Students <strong>should manage</strong> their screen time wisely before sleeping."</td>
+                </tr>
+                <tr class="bg-rose-50/30">
+                  <td class="p-3 font-bold text-maroon">ought to + V1</td>
+                  <td class="p-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-semibold">Kewajiban Moral</span></td>
+                  <td class="p-3 font-mono text-[11px]">Subject + ought to + Base Verb</td>
+                  <td class="p-3 italic">"We <strong>ought to respect</strong> shared dormitory facilities."</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-maroon">must + V1</td>
+                  <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-semibold">Keharusan Kuat</span></td>
+                  <td class="p-3 font-mono text-[11px]">Subject + must + Base Verb</td>
+                  <td class="p-3 italic">"The committee <strong>must enforce</strong> strict anti-bullying rules."</td>
+                </tr>
+                <tr class="bg-rose-50/30">
+                  <td class="p-3 font-bold text-maroon">It is imperative that...</td>
+                  <td class="p-3"><span class="px-2 py-0.5 bg-pink-100 text-pink-800 rounded font-semibold">Sangat Mendesak (Formal B1+)</span></td>
+                  <td class="p-3 font-mono text-[11px]">It is imperative that + S + V1 (bare infinitive)</td>
+                  <td class="p-3 italic">"<strong>It is imperative that</strong> the school <strong>provide</strong> digital literacy workshops."</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-rose-100">
+          <label class="flex items-center gap-2 text-xs font-bold text-maroon cursor-pointer">
+            <input type="checkbox" id="checkB1Done" onchange="toggleB1Check()" class="w-4 h-4 accent-[#5C1A24]">
+            <span>Saya telah membaca dan membedah seluruh struktur teks &amp; tabel lexicogrammar di atas.</span>
+          </label>
+          <button onclick="switchTab('bagian2')" class="bg-maroon hover:bg-maroon-dark text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
+            Lanjut ke Bagian II: Shadowing Sentences →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN II: SHADOWING SENTENCES TENTANG SARAN              -->
+    <!-- ========================================================= -->
+    <section id="panel-bagian2" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-rose-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-roselight text-maroon text-xs font-bold rounded-full">Bagian II • Listening &amp; Speaking Drill</span>
+          <span class="text-xs font-semibold text-gray-500">Hasil latihan lisan akan tercatat otomatis di resume PDF</span>
+        </div>
+        <h2 class="font-serif-title text-2xl text-maroon mb-1">Shadowing Sentences: Expressing Recommendations</h2>
+        <p class="text-sm text-gray-600 mb-4">
+          Dengarkan pelafalan penutur asli (klik <strong>🔊 Dengarkan</strong>), lalu tirukan kalimat dengan intonasi persuasif yang tegas (klik <strong>🎤 Tirukan</strong>). Jika mikrofon diblokir pada embed Google Sites, klik tombol <strong>✓ Selesai Mandiri</strong> setelah melafalkannya dengan lantang.
+        </p>
+
+        <div id="speechSupportNotice" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900">
+          Mode peramban/iframe mendeteksi pembatasan mikrofon otomatis. Gunakan tombol <strong>"✓ Selesai Mandiri"</strong> pada setiap kartu setelah berlatih melafalkan kalimat.
+        </div>
+
+        <div id="shadowingList" class="grid md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-6 flex items-center justify-between">
+          <button onclick="switchTab('bagian1')" class="text-sm font-bold text-maroon hover:underline">
+            ← Kembali ke Bagian I
+          </button>
+          <button onclick="switchTab('bagian3')" class="bg-maroon hover:bg-maroon-dark text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
+            Lanjut ke Bagian III: Tagihan Tugas &amp; Unduh PDF →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN III: TAGIHAN TUGAS (5 SOAL + MINDMAP + PDF EXPORT) -->
+    <!-- ========================================================= -->
+    <section id="panel-bagian3" class="hidden space-y-6">
+      
+      <!-- Sub-part A: 5 Soal Latihan Struktur HE (Auto-Grading) -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-rose-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-roselight text-maroon text-xs font-bold rounded-full">Tagihan Tugas 1 • Latihan 5 Soal Struktur HE</span>
+          <span id="quizScoreTag" class="text-xs font-extrabold text-maroon bg-rose-100 px-3 py-1 rounded-full">Skor Kuis: 0 / 100</span>
+        </div>
+        <h2 class="font-serif-title text-2xl text-maroon mb-1">Latihan 5 Soal: Struktur &amp; Lexicogrammar Hortatory Exposition</h2>
+        <p class="text-sm text-gray-600 mb-5">Pilih jawaban yang paling tepat, lalu tekan tombol penilaian otomatis. Seluruh jawabanmu akan terekam di dalam PDF.</p>
+
+        <div id="quizContainer" class="space-y-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button onclick="gradeQuiz()" class="bg-maroon hover:bg-maroon-dark text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition">
+            Periksa &amp; Simpan Nilai 5 Soal
+          </button>
+          <span id="quizFeedbackMsg" class="text-xs font-semibold text-gray-600"></span>
+        </div>
+      </div>
+
+      <!-- Sub-part B: Interactive Mindmap Builder -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-rose-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-roselight text-maroon text-xs font-bold rounded-full">Tagihan Tugas 2 • Peta Konsep / Mindmap HE</span>
+          <span id="mindmapScoreTag" class="text-xs font-extrabold text-maroon bg-rose-100 px-3 py-1 rounded-full">Ketercapaian Mindmap: 0%</span>
+        </div>
+        <h2 class="font-serif-title text-2xl text-maroon mb-1">Mindmap Struktur Hortatory Exposition</h2>
+        <p class="text-sm text-gray-600 mb-4">
+          Lengkapi kelima cabang mindmap berikut untuk merangkum pemahamanmu. Diagram visual mindmap ini juga akan otomatis disematkan ke dalam file <strong>PDF Laporan Akhir</strong>.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4 mb-5">
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-rose-200">
+            <label class="block text-xs font-bold text-maroon uppercase mb-1">1. Social Function (Tujuan Teks)</label>
+            <input type="text" id="mm-purpose" placeholder="Contoh: To persuade readers that something should or should not be done" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:border-maroon focus:outline-none">
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+            <label class="block text-xs font-bold text-amber-900 uppercase mb-1">2. Cabang Thesis (Fungsi Paragraf 1)</label>
+            <input type="text" id="mm-thesis" placeholder="Contoh: Introduces the issue and states the writer's position/viewpoint" class="w-full border border-amber-300 rounded-lg px-3 py-2 text-xs focus:border-amber-600 focus:outline-none">
+          </div>
+
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+            <label class="block text-xs font-bold text-blue-900 uppercase mb-1">3. Cabang Arguments (Fungsi Paragraf Isi)</label>
+            <input type="text" id="mm-arguments" placeholder="Contoh: Presents logical reasons, facts, and cause-effect evidence" class="w-full border border-blue-300 rounded-lg px-3 py-2 text-xs focus:border-blue-600 focus:outline-none">
+          </div>
+
+          <div class="p-4 rounded-xl bg-pink-50/60 border border-pink-200">
+            <label class="block text-xs font-bold text-pink-900 uppercase mb-1">4. Cabang Recommendation (Fungsi Penutup)</label>
+            <input type="text" id="mm-recommendation" placeholder="Contoh: Gives concrete advice or call to action using modals" class="w-full border border-pink-300 rounded-lg px-3 py-2 text-xs focus:border-pink-600 focus:outline-none">
+          </div>
+
+          <div class="md:col-span-2 p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+            <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">5. Cabang Lexicogrammar (Tuliskan minimal 3 ungkapan saran)</label>
+            <input type="text" id="mm-lexicon" placeholder="Contoh: should, ought to, must, it is imperative that" class="w-full border border-emerald-300 rounded-lg px-3 py-2 text-xs focus:border-emerald-600 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mb-5">
+          <button onclick="renderAndGradeMindmap()" class="bg-rosegold hover:opacity-95 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
+            Generate &amp; Simpan Mindmap
+          </button>
+        </div>
+
+        <!-- Canvas Visual Mindmap -->
+        <div id="mindmapCanvasWrapper" class="hidden border-2 border-dashed border-rosegold rounded-2xl p-3 bg-[#FAF8F5] overflow-x-auto">
+          <canvas id="mindmapCanvas" width="920" height="460" class="mx-auto rounded-xl bg-white shadow-sm"></canvas>
+        </div>
+      </div>
+
+      <!-- Sub-part C: DIRECT PDF DOWNLOAD GENERATOR -->
+      <div class="bg-maroon text-white rounded-2xl p-6 md:p-7 shadow-xl border-2 border-rosegold">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="text-xs uppercase tracking-widest text-rose-200 font-bold">Finalisasi Laporan LMS Mandiri</span>
+            <h3 class="font-serif-title text-2xl md:text-3xl mt-1">Download Resume Kerja Siswa (PDF)</h3>
+            <p class="text-xs md:text-sm text-rose-100 mt-1.5 leading-relaxed">
+              File PDF otomatis merangkum <strong>Identitas Siswa</strong>, <strong>Grafik Bar Pencapaian per Bagian (Bagian I, II, dan III)</strong>, hasil pelafalan <em>Shadowing Sentences</em>, rincian jawaban <em>5 Soal Struktur HE</em>, serta gambar visual <em>Mindmap</em> untuk langsung diunggah ke Google Classroom / LMS.
+            </p>
+          </div>
+          <button onclick="generateResumePDF()" class="bg-white hover:bg-roselight text-maroon font-extrabold px-6 py-4 rounded-2xl text-sm md:text-base shadow-lg transition flex items-center gap-2.5 shrink-0">
+            <span>📄 Download Laporan PDF</span>
+          </button>
+        </div>
+
+        <!-- Mini Preview of Achievement Bars before Download -->
+        <div class="mt-5 pt-5 border-t border-rose-800/70 grid md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-maroon-dark/80 p-3.5 rounded-xl border border-rose-800">
+            <div class="text-rose-200 mb-1">Bar 1 • Bedah Struktur HE</div>
+            <div id="summary-b1" class="text-base font-extrabold text-white">0% Selesai</div>
+          </div>
+          <div class="bg-maroon-dark/80 p-3.5 rounded-xl border border-rose-800">
+            <div class="text-rose-200 mb-1">Bar 2 • Shadowing Sentences</div>
+            <div id="summary-b2" class="text-base font-extrabold text-white">0% (0/6 Kalimat)</div>
+          </div>
+          <div class="bg-maroon-dark/80 p-3.5 rounded-xl border border-rose-800">
+            <div class="text-rose-200 mb-1">Bar 3 • 5 Soal &amp; Mindmap</div>
+            <div id="summary-b3" class="text-base font-extrabold text-white">0% (Kuis: 0 | Mindmap: 0%)</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-gray-500 py-5 border-t border-rose-200/60 mt-8">
+    LMS Mandiri Bahasa Inggris Fase F (Kelas XI) • TP 1.4 Hortatory Exposition • Siap Embed Google Sites
+  </footer>
+</div>
+
+<script>
+  // --- STATE MANAGEMENT ---
+  const state = {
+    kelas: '',
+    nama: '',
+    loginTime: '',
+    b1Explored: { thesis: false, arg: false, rec: false, lex: false },
+    b1Checked: false,
+    shadowStatus: [
+      { done: false, accuracy: 0, transcript: '-' },
+      { done: false, accuracy: 0, transcript: '-' },
+      { done: false, accuracy: 0, transcript: '-' },
+      { done: false, accuracy: 0, transcript: '-' },
+      { done: false, accuracy: 0, transcript: '-' },
+      { done: false, accuracy: 0, transcript: '-' }
+    ],
+    quizAnswers: [null, null, null, null, null],
+    quizScore100: 0,
+    quizSubmitted: false,
+    mindmapPercent: 0,
+    mindmapGenerated: false,
+    mindmapData: { purpose: '', thesis: '', args: '', rec: '', lex: '' }
+  };
+
+  // --- SHADOWING DATA ---
+  const shadowingSentences = [
+    {
+      tag: "Should • Anjuran Umum",
+      en: "Students should manage their digital screen time wisely to improve focus.",
+      id: "Siswa sebaiknya mengelola waktu layar digital mereka secara bijak untuk meningkatkan fokus."
+    },
+    {
+      tag: "Ought to • Kewajiban Moral",
+      en: "We ought to keep our dormitory environment clean and free from plastic waste.",
+      id: "Kita sepatutnya menjaga lingkungan asrama kita tetap bersih dan bebas dari sampah plastik."
+    },
+    {
+      tag: "Must • Keharusan Kuat",
+      en: "Every student must respect school regulations to create a safe learning atmosphere.",
+      id: "Setiap siswa harus mematuhi peraturan sekolah untuk menciptakan suasana belajar yang aman."
+    },
+    {
+      tag: "It is imperative that • Urgensi Formal",
+      en: "It is imperative that the school provide clean water refill stations in every block.",
+      id: "Sangat mendesak bagi pihak sekolah untuk menyediakan stasiun isi ulang air bersih di setiap blok."
+    },
+    {
+      tag: "It is imperative that • Kebijakan",
+      en: "It is imperative that young people develop critical thinking before sharing news online.",
+      id: "Sangat penting bagi generasi muda untuk mengembangkan berpikir kritis sebelum membagikan berita daring."
+    },
+    {
+      tag: "Should + Passive • Rekomendasi Sistem",
+      en: "Peer mentoring programs should be implemented to support students in mastering English.",
+      id: "Program pendampingan sebaya sebaiknya diterapkan untuk mendukung siswa dalam menguasai bahasa Inggris."
+    }
+  ];
+
+  // --- 5 QUIZ QUESTIONS DATA ---
+  const quizQuestions = [
+    {
+      q: "1. What is the main communicative purpose (social function) of a Hortatory Exposition text?",
+      options: [
+        "To entertain the readers with a chronological story and moral lesson",
+        "To persuade the readers or listeners that something should or should not be done",
+        "To describe the physical characteristics of a specific object or place",
+        "To retell past personal experiences in a sequential order"
+      ],
+      answer: 1,
+      explanation: "Hortatory Exposition bertujuan meyakinkan pembaca/pendengar agar melakukan atau tidak melakukan suatu tindakan."
+    },
+    {
+      q: "2. Which generic structure element distinguishes Hortatory Exposition from Analytical Exposition?",
+      options: [
+        "Thesis in the opening paragraph",
+        "Arguments supported by logical evidence",
+        "Recommendation at the end of the text instead of Reiteration",
+        "Orientation introducing the main characters"
+      ],
+      answer: 2,
+      explanation: "Analytical ditutup dengan Reiteration (penegasan ulang), sedangkan Hortatory ditutup dengan Recommendation (saran/ajakan tindakan)."
+    },
+    {
+      q: "3. Read the excerpt: 'In recent years, cyberbullying among teenagers has escalated rapidly. Therefore, schools need a comprehensive prevention strategy.' Which part of Hortatory Exposition is this?",
+      options: [
+        "Thesis",
+        "Argument 1",
+        "Recommendation",
+        "Counter-argument"
+      ],
+      answer: 0,
+      explanation: "Paragraf ini memperkenalkan isu aktual dan menyatakan posisi/sudut pandang penulis di awal teks (Thesis)."
+    },
+    {
+      q: "4. Choose the grammatically correct sentence using the formal subjunctive expression 'It is imperative that...':",
+      options: [
+        "It is imperative that the committee establishes clear guidelines immediately.",
+        "It is imperative that the committee establish clear guidelines immediately.",
+        "It is imperative that the committee established clear guidelines immediately.",
+        "It is imperative that the committee establishing clear guidelines immediately."
+      ],
+      answer: 1,
+      explanation: "Setelah 'It is imperative that + Subject', kata kerja menggunakan bare infinitive (V1 tanpa -s/-ed), yaitu 'establish'."
+    },
+    {
+      q: "5. Which sentence best represents a strong Recommendation paragraph in a Hortatory Exposition text?",
+      options: [
+        "Plastic pollution is caused by excessive packaging in modern industries.",
+        "In conclusion, plastic waste has three major impacts on marine biodiversity.",
+        "Therefore, students ought to bring reusable tumblers and the school must ban single-use cups.",
+        "Last semester, our class conducted a survey on plastic waste in the canteen."
+      ],
+      answer: 2,
+      explanation: "Kalimat ini secara eksplisit memberikan ajakan/saran tindakan nyata menggunakan modal 'ought to' dan 'must'."
+    }
+  ];
+
+  // --- STRICT LOGIN UNLOCK ---
+  function unlockLMS(e) {
+    e.preventDefault();
+    const kls = document.getElementById('loginKelas').value;
+    const nm = document.getElementById('loginNama').value.trim();
+    const errEl = document.getElementById('loginError');
+
+    if (!kls || nm.length < 3) {
+      errEl.textContent = "Harap pilih kelas dan masukkan nama lengkap minimal 3 karakter.";
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    state.kelas = kls;
+    state.nama = nm;
+    state.loginTime = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+
+    document.getElementById('activeStudentLabel').textContent = `${state.nama} • ${state.kelas}`;
+    document.getElementById('lockScreen').classList.add('hidden');
+    const app = document.getElementById('appWrapper');
+    app.classList.remove('hidden');
+    app.classList.add('flex');
+  }
+
+  // --- INITIALIZE UI ---
+  window.addEventListener('DOMContentLoaded', () => {
+    renderShadowingCards();
+    renderQuiz();
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      document.getElementById('speechSupportNotice').classList.remove('hidden');
+    }
+  });
+
+  function switchTab(tabId) {
+    ['bagian1', 'bagian2', 'bagian3'].forEach(id => {
+      document.getElementById(`panel-${id}`).classList.add('hidden');
+      const btn = document.getElementById(`tab-${id}`);
+      btn.classList.remove('active');
+      btn.classList.add('bg-white', 'text-maroon');
+    });
+    document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+    const activeBtn = document.getElementById(`tab-${tabId}`);
+    activeBtn.classList.add('active');
+    activeBtn.classList.remove('bg-white', 'text-maroon');
+    updateAllProgressBars();
+  }
+
+  // --- PROGRESS CALCULATION PER PART ---
+  function getPart1Percent() {
+    const exploredCount = Object.values(state.b1Explored).filter(Boolean).length; // max 4 -> 60%
+    const explorePct = Math.round((exploredCount / 4) * 60);
+    const checkPct = state.b1Checked ? 40 : 0;
+    return Math.min(100, explorePct + checkPct);
+  }
+
+  function getPart2Percent() {
+    const doneCount = state.shadowStatus.filter(s => s.done).length;
+    return Math.round((doneCount / 6) * 100);
+  }
+
+  function getPart3Percent() {
+    // Quiz 50% weight + Mindmap 50% weight for Part III completion bar
+    const qPart = Math.round((state.quizScore100 / 100) * 50);
+    const mPart = Math.round((state.mindmapPercent / 100) * 50);
+    return Math.min(100, qPart + mPart);
+  }
+
+  function updateAllProgressBars() {
+    const p1 = getPart1Percent();
+    const p2 = getPart2Percent();
+    const p3 = getPart3Percent();
+    const overall = Math.round((p1 + p2 + p3) / 3);
+
+    document.getElementById('pct-p1').textContent = `${p1}%`;
+    document.getElementById('bar-p1').style.width = `${p1}%`;
+
+    document.getElementById('pct-p2').textContent = `${p2}%`;
+    document.getElementById('bar-p2').style.width = `${p2}%`;
+
+    document.getElementById('pct-p3').textContent = `${p3}%`;
+    document.getElementById('bar-p3').style.width = `${p3}%`;
+
+    document.getElementById('overallPercentBadge').textContent = `Total Ketercapaian: ${overall}%`;
+
+    // Summary boxes in Part III
+    const shadowDone = state.shadowStatus.filter(s => s.done).length;
+    document.getElementById('summary-b1').textContent = `${p1}% Selesai`;
+    document.getElementById('summary-b2').textContent = `${p2}% (${shadowDone}/6 Kalimat)`;
+    document.getElementById('summary-b3').textContent = `${p3}% (Kuis: ${state.quizScore100} | Mindmap: ${state.mindmapPercent}%)`;
+  }
+
+  // --- BAGIAN I: HIGHLIGHTER & PROGRESS ---
+  function exploreStructure(mode) {
+    if (mode === 'all') {
+      state.b1Explored = { thesis: true, arg: true, rec: true, lex: true };
+    } else {
+      state.b1Explored[mode] = true;
+    }
+
+    const map = {
+      thesis: ['seg-thesis', 'highlight-thesis'],
+      arg: ['seg-arg', 'highlight-arg'],
+      rec: ['seg-rec', 'highlight-rec'],
+      lex: ['seg-lex', 'highlight-lex']
+    };
+    Object.keys(map).forEach(key => {
+      const [cls, styleCls] = map[key];
+      document.querySelectorAll('.' + cls).forEach(el => {
+        if (mode === 'all' || mode === key) {
+          el.classList.add(styleCls);
+        } else {
+          el.classList.remove(styleCls);
+        }
+      });
+    });
+    updateAllProgressBars();
+  }
+
+  function toggleB1Check() {
+    state.b1Checked = document.getElementById('checkB1Done').checked;
+    updateAllProgressBars();
+  }
+
+  // --- BAGIAN II: SHADOWING ---
+  function renderShadowingCards() {
+    const container = document.getElementById('shadowingList');
+    container.innerHTML = shadowingSentences.map((item, idx) => `
+      <div id="sh-card-${idx}" class="p-4 rounded-xl border border-rose-200 bg-[#FAF8F5] flex flex-col justify-between transition">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-roselight text-maroon">${item.tag}</span>
+            <span id="sh-status-${idx}" class="text-[11px] font-bold text-gray-400">Belum Dilatih</span>
+          </div>
+          <p class="font-bold text-sm text-charcoal mb-1">"${item.en}"</p>
+          <p class="text-xs text-gray-500 italic mb-3">${item.id}</p>
+        </div>
+        <div>
+          <div id="sh-transcript-${idx}" class="hidden text-xs bg-white p-2 rounded-lg border border-gray-200 mb-2 text-gray-700"></div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="speakSentence(${idx})" class="flex-1 bg-white border border-maroon text-maroon hover:bg-rose-50 font-bold py-2 px-3 rounded-lg text-xs transition">
+              🔊 Dengarkan
+            </button>
+            <button id="btn-mic-${idx}" onclick="startShadowing(${idx})" class="flex-1 bg-maroon hover:bg-maroon-dark text-white font-bold py-2 px-3 rounded-lg text-xs transition">
+              🎤 Tirukan
+            </button>
+            <button onclick="markShadowDone(${idx}, 100, 'Latihan Mandiri (Self-Practice)')" class="bg-gray-200 hover:bg-emerald-600 hover:text-white text-gray-700 font-bold py-2 px-2.5 rounded-lg text-xs transition">
+              ✓ Selesai
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function speakSentence(idx) {
+    if (!('speechSynthesis' in window)) {
+      alert("Text-to-Speech tidak didukung di peramban ini.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(shadowingSentences[idx].en);
+    utter.lang = 'en-US';
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function startShadowing(idx) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      markShadowDone(idx, 100, 'Latihan Mandiri (No-Mic Mode)');
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+
+    const btn = document.getElementById(`btn-mic-${idx}`);
+    btn.classList.add('pulse-mic', 'bg-rosegold');
+    btn.textContent = 'Mendengarkan...';
+
+    rec.onresult = (event) => {
+      const spoken = event.results[0][0].transcript;
+      const target = shadowingSentences[idx].en.toLowerCase().replace(/[^a-z\s]/g, '');
+      const cleanSpoken = spoken.toLowerCase().replace(/[^a-z\s]/g, '');
+      const sim = calculateWordOverlap(target, cleanSpoken);
+
+      const trBox = document.getElementById(`sh-transcript-${idx}`);
+      trBox.classList.remove('hidden');
+      trBox.innerHTML = `<strong>Ucapanmu:</strong> "${spoken}" <span class="font-bold text-emerald-700">(${sim}% akurat)</span>`;
+
+      if (sim >= 60) {
+        markShadowDone(idx, sim, spoken);
+      } else {
+        document.getElementById(`sh-status-${idx}`).textContent = `Coba lagi (${sim}%)`;
+        document.getElementById(`sh-status-${idx}`).className = "text-[11px] font-bold text-amber-600";
+      }
+    };
+
+    rec.onerror = () => {
+      btn.classList.remove('pulse-mic', 'bg-rosegold');
+      btn.textContent = '🎤 Tirukan';
+    };
+
+    rec.onend = () => {
+      btn.classList.remove('pulse-mic', 'bg-rosegold');
+      btn.textContent = '🎤 Tirukan';
+    };
+
+    rec.start();
+  }
+
+  function calculateWordOverlap(target, spoken) {
+    const tWords = target.split(/\s+/).filter(Boolean);
+    const sWords = spoken.split(/\s+/).filter(Boolean);
+    if (!tWords.length) return 0;
+    let matches = 0;
+    tWords.forEach(w => {
+      if (sWords.includes(w)) matches++;
+    });
+    return Math.round((matches / tWords.length) * 100);
+  }
+
+  function markShadowDone(idx, acc, transcriptText) {
+    state.shadowStatus[idx] = { done: true, accuracy: acc, transcript: transcriptText };
+    const card = document.getElementById(`sh-card-${idx}`);
+    card.classList.remove('border-rose-200', 'bg-[#FAF8F5]');
+    card.classList.add('border-emerald-400', 'bg-emerald-50/40');
+    const st = document.getElementById(`sh-status-${idx}`);
+    st.textContent = `✓ Lulus (${acc}%)`;
+    st.className = "text-[11px] font-bold text-emerald-700";
+
+    updateAllProgressBars();
+    if (state.shadowStatus.every(s => s.done) && typeof confetti === 'function') {
+      confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+    }
+  }
+
+  // --- BAGIAN III-A: 5 QUIZ QUESTIONS ---
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = quizQuestions.map((item, qIdx) => `
+      <div id="q-box-${qIdx}" class="p-4 rounded-xl border border-gray-200 bg-[#FAF8F5]">
+        <p class="font-bold text-sm text-charcoal mb-3">${item.q}</p>
+        <div class="space-y-2">
+          ${item.options.map((opt, oIdx) => `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-white border border-gray-200 hover:border-rosegold cursor-pointer text-xs">
+              <input type="radio" name="q_${qIdx}" value="${oIdx}" class="mt-0.5 accent-[#5C1A24]">
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+        <div id="q-exp-${qIdx}" class="hidden mt-3 text-xs p-2.5 rounded-lg"></div>
+      </div>
+    `).join('');
+  }
+
+  function gradeQuiz() {
+    let correct = 0;
+    let answered = 0;
+    quizQuestions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+      const expEl = document.getElementById(`q-exp-${idx}`);
+      expEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'bg-red-50', 'text-red-900');
+
+      if (selected) {
+        answered++;
+        const val = parseInt(selected.value, 10);
+        state.quizAnswers[idx] = val;
+        if (val === item.answer) {
+          correct++;
+          expEl.classList.add('bg-emerald-50', 'text-emerald-900');
+          expEl.innerHTML = `<strong>✓ Benar (+20 poin):</strong> ${item.explanation}`;
+        } else {
+          expEl.classList.add('bg-red-50', 'text-red-900');
+          expEl.innerHTML = `<strong>✗ Kurang Tepat:</strong> ${item.explanation}`;
+        }
+      } else {
+        expEl.classList.add('bg-amber-50', 'text-amber-900');
+        expEl.innerHTML = `<strong>! Belum dijawab.</strong>`;
+      }
+    });
+
+    if (answered < 5) {
+      document.getElementById('quizFeedbackMsg').textContent = "Harap jawab semua 5 soal terlebih dahulu.";
+      return;
+    }
+
+    state.quizScore100 = correct * 20;
+    state.quizSubmitted = true;
+    document.getElementById('quizScoreTag').textContent = `Skor Kuis: ${state.quizScore100} / 100`;
+    document.getElementById('quizFeedbackMsg').textContent = `Tersimpan: Benar ${correct} dari 5 soal.`;
+    updateAllProgressBars();
+  }
+
+  // --- BAGIAN III-B: MINDMAP BUILDER ---
+  function renderAndGradeMindmap() {
+    const purpose = document.getElementById('mm-purpose').value.trim();
+    const thesis = document.getElementById('mm-thesis').value.trim();
+    const args = document.getElementById('mm-arguments').value.trim();
+    const rec = document.getElementById('mm-recommendation').value.trim();
+    const lex = document.getElementById('mm-lexicon').value.trim();
+
+    if (!purpose || !thesis || !args || !rec || !lex) {
+      alert("Lengkapi kelima cabang mindmap terlebih dahulu.");
+      return;
+    }
+
+    let pts = 0;
+    if (/persuade|convince|should|action|meyakinkan|saran/i.test(purpose) && purpose.length >= 12) pts += 20; else pts += 12;
+    if (/issue|position|viewpoint|topic|isu|posisi|pendapat/i.test(thesis) && thesis.length >= 12) pts += 20; else pts += 12;
+    if (/reason|fact|evidence|cause|alasan|fakta|bukti/i.test(args) && args.length >= 12) pts += 20; else pts += 12;
+    if (/advice|action|solution|suggest|recommend|saran|solusi|tindakan/i.test(rec) && rec.length >= 12) pts += 20; else pts += 12;
+    
+    const lexKeywords = ['should', 'ought to', 'must', 'imperative', 'recommend', 'advise'];
+    const foundLex = lexKeywords.filter(k => lex.toLowerCase().includes(k)).length;
+    pts += foundLex >= 3 ? 20 : (foundLex >= 2 ? 15 : 10);
+
+    state.mindmapPercent = pts;
+    state.mindmapGenerated = true;
+    state.mindmapData = { purpose, thesis, args, rec, lex };
+
+    document.getElementById('mindmapScoreTag').textContent = `Ketercapaian Mindmap: ${state.mindmapPercent}%`;
+    updateAllProgressBars();
+
+    drawMindmapCanvas(state.mindmapData);
+    document.getElementById('mindmapCanvasWrapper').classList.remove('hidden');
+  }
+
+  function drawMindmapCanvas(data) {
+    const canvas = document.getElementById('mindmapCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#FAF8F5";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#5C1A24";
+    ctx.fillRect(0, 0, canvas.width, 40);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 13px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`MINDMAP HORTATORY EXPOSITION — ${state.nama} (${state.kelas})`, 18, 25);
+
+    const cx = 460, cy = 250;
+    const nodes = [
+      { title: "SOCIAL FUNCTION", text: data.purpose, x: 170, y: 112, color: "#B76E79", bg: "#FCE7F3" },
+      { title: "1. THESIS", text: data.thesis, x: 750, y: 112, color: "#D97706", bg: "#FEF3C7" },
+      { title: "2. ARGUMENTS", text: data.args, x: 170, y: 375, color: "#2563EB", bg: "#DBEAFE" },
+      { title: "3. RECOMMENDATION", text: data.rec, x: 750, y: 375, color: "#DB2777", bg: "#FCE7F3" },
+      { title: "LEXICOGRAMMAR SARAN", text: data.lex, x: 460, y: 405, color: "#059669", bg: "#D1FAE5" }
+    ];
+
+    nodes.forEach(n => {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.quadraticCurveTo((cx + n.x) / 2, cy, n.x, n.y);
+      ctx.strokeStyle = n.color;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    });
+
+    ctx.beginPath();
+    ctx.roundRect(cx - 110, cy - 35, 220, 70, 16);
+    ctx.fillStyle = "#5C1A24";
+    ctx.fill();
+    ctx.strokeStyle = "#B76E79";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("HORTATORY", cx, cy - 4);
+    ctx.fillText("EXPOSITION", cx, cy + 15);
+
+    nodes.forEach(n => {
+      const bw = 270, bh = 82;
+      const bx = n.x - bw / 2, by = n.y - bh / 2;
+
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, 12);
+      ctx.fillStyle = n.bg;
+      ctx.fill();
+      ctx.strokeStyle = n.color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(n.title, bx + 12, by + 19);
+
+      ctx.fillStyle = "#1F2937";
+      ctx.font = "11px sans-serif";
+      wrapCanvasText(ctx, n.text, bx + 12, by + 36, bw - 24, 14);
+    });
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    let lineCount = 0;
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + ' ';
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && n > 0) {
+        ctx.fillText(line, x, y);
+        line = words[n] + ' ';
+        y += lineHeight;
+        lineCount++;
+        if (lineCount >= 3) break;
+      } else {
+        line = testLine;
+      }
+    }
+    if (lineCount < 3) ctx.fillText(line, x, y);
+  }
+
+  // --- GENERATE COMPREHENSIVE RESUME PDF WITH ACHIEVEMENT BARS ---
+  function generateResumePDF() {
+    if (!window.jspdf) {
+      alert("Library PDF sedang dimuat, silakan coba beberapa detik lagi.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const pageW = 210;
+    const margin = 15;
+    const contentW = pageW - margin * 2;
+    let y = 15;
+
+    // 1. Header Banner
+    doc.setFillColor(92, 26, 36); // Matte Maroon
+    doc.rect(0, 0, pageW, 34, 'F');
+    doc.setFillColor(183, 110, 121); // Rose Gold accent line
+    doc.rect(0, 34, pageW, 2, 'F');
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.text("RESUME HASIL BELAJAR MANDIRI (LMS)", margin, 13);
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text("Bahasa Inggris Fase F (Kelas XI) • TP 1.4 (P2): Hortatory Exposition & Suggestion Lexicon", margin, 20);
+    doc.setFontSize(8.5);
+    doc.text(`Dicetak pada: ${new Date().toLocaleString('id-ID')}`, margin, 27);
+
+    y = 43;
+
+    // 2. Student Identity Card
+    doc.setFillColor(250, 248, 245);
+    doc.setDrawColor(183, 110, 121);
+    doc.roundedRect(margin, y, contentW, 20, 3, 3, 'FD');
+
+    doc.setTextColor(92, 26, 36);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text(`Nama Siswa : ${state.nama}`, margin + 5, y + 7.5);
+    doc.text(`Kelas           : ${state.kelas}`, margin + 5, y + 14.5);
+
+    const p1 = getPart1Percent();
+    const p2 = getPart2Percent();
+    const p3 = getPart3Percent();
+    const overall = Math.round((p1 + p2 + p3) / 3);
+
+    doc.setFontSize(11);
+    doc.text(`Total Pencapaian: ${overall}%`, pageW - margin - 5, y + 11, { align: 'right' });
+
+    y += 27;
+
+    // 3. Achievement Progress Bars Section (Bar Pencapaian per Bagian)
+    doc.setTextColor(92, 26, 36);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.text("GRAFIK BAR PENCAPAIAN PER BAGIAN TUGAS", margin, y);
+    y += 5;
+
+    const bars = [
+      { label: "Bagian I: Bedah Struktur Hortatory Exposition & Lexicogrammar", pct: p1, rgb: [217, 119, 6] },
+      { label: "Bagian II: Shadowing Sentences (Pelafalan Ungkapan Saran)", pct: p2, rgb: [37, 99, 235] },
+      { label: "Bagian III: Tagihan Tugas (Latihan 5 Soal & Mindmap HE)", pct: p3, rgb: [5, 150, 105] }
+    ];
+
+    bars.forEach(b => {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(45, 38, 39);
+      doc.text(b.label, margin, y + 4);
+      doc.text(`${b.pct}%`, pageW - margin, y + 4, { align: 'right' });
+
+      // Track
+      doc.setFillColor(230, 230, 230);
+      doc.roundedRect(margin, y + 6, contentW, 4.5, 2, 2, 'F');
+      // Fill
+      if (b.pct > 0) {
+        doc.setFillColor(b.rgb[0], b.rgb[1], b.rgb[2]);
+        doc.roundedRect(margin, y + 6, (contentW * b.pct) / 100, 4.5, 2, 2, 'F');
+      }
+      y += 14;
+    });
+
+    y += 3;
+
+    // 4. Detail Bagian I
+    doc.setFillColor(243, 229, 231);
+    doc.rect(margin, y, contentW, 7, 'F');
+    doc.setTextColor(92, 26, 36);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.text("RINGKASAN BAGIAN I: EKSPLORASI STRUKTUR & LEXICOGRAMMAR", margin + 3, y + 4.8);
+    y += 11;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(50, 50, 50);
+    const exploredList = Object.entries(state.b1Explored)
+      .map(([k, v]) => `${k.toUpperCase()}: ${v ? 'Sudah Dibedah' : 'Belum'}`)
+      .join('  |  ');
+    doc.text(`• Status Bedah Teks Model : ${exploredList}`, margin + 2, y);
+    y += 5;
+    doc.text(`• Konfirmasi Pemahaman   : ${state.b1Checked ? 'Sudah Dikonfirmasi Siswa' : 'Belum Dikonfirmasi'}`, margin + 2, y);
+    y += 8;
+
+    // 5. Detail Bagian II (Shadowing)
+    doc.setFillColor(243, 229, 231);
+    doc.rect(margin, y, contentW, 7, 'F');
+    doc.setTextColor(92, 26, 36);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.text("RINGKASAN BAGIAN II: SHADOWING SENTENCES (UNGKAPAN SARAN)", margin + 3, y + 4.8);
+    y += 11;
+
+    shadowingSentences.forEach((s, idx) => {
+      const st = state.shadowStatus[idx];
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(40, 40, 40);
+      const statusTxt = st.done ? `[SELESAI - ${st.accuracy}%]` : `[BELUM]`;
+      doc.text(`${idx + 1}. ${statusTxt} ${s.en}`, margin + 2, y);
+      y += 4.5;
+    });
+    y += 4;
+
+    // 6. Detail Bagian III-A (5 Soal Struktur HE)
+    doc.setFillColor(243, 229, 231);
+    doc.rect(margin, y, contentW, 7, 'F');
+    doc.setTextColor(92, 26, 36);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.text(`RINGKASAN BAGIAN III-A: LATIHAN 5 SOAL STRUKTUR HE (SKOR: ${state.quizScore100}/100)`, margin + 3, y + 4.8);
+    y += 11;
+
+    quizQuestions.forEach((qItem, idx) => {
+      const ansIdx = state.quizAnswers[idx];
+      const userAnsText = ansIdx !== null ? qItem.options[ansIdx] : "Tidak dijawab";
+      const isCorrect = ansIdx === qItem.answer;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(isCorrect ? 5 : 180, isCorrect ? 120 : 30, isCorrect ? 80 : 30);
+      const mark = ansIdx === null ? "[-]" : (isCorrect ? "[BENAR]" : "[SALAH]");
+      const lineStr = `Soal ${idx + 1} ${mark}: Jawaban siswa -> ${userAnsText}`;
+      const splitLines = doc.splitTextToSize(lineStr, contentW - 4);
+      doc.text(splitLines, margin + 2, y);
+      y += splitLines.length * 4 + 1;
+    });
+
+    // Check if new page needed for Mindmap visual
+    if (y > 205) {
+      doc.addPage();
+      y = 15;
+    } else {
+      y += 3;
+    }
+
+    // 7. Detail Bagian III-B (Mindmap Visual + Text)
+    doc.setFillColor(243, 229, 231);
+    doc.rect(margin, y, contentW, 7, 'F');
+    doc.setTextColor(92, 26, 36);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.text(`RINGKASAN BAGIAN III-B: MINDMAP STRUKTUR HE (KETERCAPAIAN: ${state.mindmapPercent}%)`, margin + 3, y + 4.8);
+    y += 10;
+
+    if (state.mindmapGenerated) {
+      const canvas = document.getElementById('mindmapCanvas');
+      const imgData = canvas.toDataURL('image/png');
+      const imgW = contentW;
+      const imgH = (460 / 920) * imgW;
+      if (y + imgH > 282) {
+        doc.addPage();
+        y = 15;
+      }
+      doc.addImage(imgData, 'PNG', margin, y, imgW, imgH);
+      y += imgH + 5;
+    } else {
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8.5);
+      doc.setTextColor(120, 120, 120);
+      doc.text("Siswa belum men-generate diagram Mindmap pada Bagian III.", margin + 2, y + 2);
+      y += 8;
+    }
+
+    // Footer validation stamp
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(92, 26, 36);
+    const valCode = `VALIDASI-LMS-${state.kelas.replace(/\s+/g, '')}-${overall}PCT-${Date.now().toString().slice(-5)}`;
+    doc.text(`Kode Validasi Sistem: ${valCode}`, margin, 288);
+
+    const safeFileName = `Resume_TP14_P2_${state.kelas.replace(/\s+/g, '_')}_${state.nama.replace(/\s+/g, '_')}.pdf`;
+    doc.save(safeFileName);
+  }
+</script>
+</body>
+</html>
